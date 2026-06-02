@@ -3,18 +3,12 @@
 import { useEffect, useState } from "react"
 
 const floatingItems = [
-  { emoji: "🎀", delay: 0 },
-  { emoji: "💖", delay: 0.5 },
-  { emoji: "✨", delay: 1 },
-  { emoji: "🌸", delay: 1.5 },
-  { emoji: "⭐", delay: 2 },
-  { emoji: "🍓", delay: 2.5 },
-  { emoji: "🦋", delay: 3 },
-  { emoji: "💕", delay: 3.5 },
-  { emoji: "🌷", delay: 4 },
-  { emoji: "🍰", delay: 4.5 },
-  { emoji: "🎀", delay: 5 },
-  { emoji: "💗", delay: 5.5 },
+  { emoji: "🐱", delay: 0 },
+  { emoji: "💖", delay: 1 },
+  { emoji: "✨", delay: 2 },
+  { emoji: "🌸", delay: 3 },
+  { emoji: "🐾", delay: 4 },
+  { emoji: "💫", delay: 5 },
 ]
 
 interface FloatingEmoji {
@@ -33,10 +27,10 @@ export function FloatingEmojis() {
     const generated = floatingItems.map((item, i) => ({
       id: i,
       emoji: item.emoji,
-      left: Math.random() * 100,
+      left: 8 + (i * 15) + Math.random() * 5,
       delay: item.delay,
-      duration: 3 + Math.random() * 4,
-      size: 16 + Math.random() * 24,
+      duration: 4 + Math.random() * 3,
+      size: 14 + Math.random() * 10,
     }))
     setEmojis(generated)
   }, [])
@@ -49,11 +43,11 @@ export function FloatingEmojis() {
           className="absolute animate-float"
           style={{
             left: `${item.left}%`,
-            top: `${10 + Math.random() * 80}%`,
+            top: `${20 + Math.random() * 60}%`,
             animationDelay: `${item.delay}s`,
             animationDuration: `${item.duration}s`,
             fontSize: `${item.size}px`,
-            opacity: 0.6,
+            opacity: 0.4,
           }}
         >
           {item.emoji}
